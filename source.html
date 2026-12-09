@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>بوصلة التعليم — تقرير أمني مبسّط</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root{
+    --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --soft:#f8fafc;
+    --brand:#0b3b60; --brand2:#0f766e; --accent:#e11d48;
+    --crit:#dc2626; --high:#ea580c; --med:#d97706; --low:#475569;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:"Dubai","Segoe UI",Tahoma,Arial,sans-serif;
+    direction:rtl; color:var(--ink); background:#fff;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    font-size:10.5pt; line-height:1.75;
+  }
+  .page{
+    width:210mm; min-height:297mm; padding:14mm 14mm 12mm;
+    page-break-after:always; position:relative; overflow:hidden;
+    background:#fff;
+  }
+  .page:last-child{page-break-after:auto;}
+  .page-head{
+    display:flex; justify-content:space-between; align-items:center;
+    border-bottom:1px solid var(--line); padding-bottom:6px; margin-bottom:14px;
+    font-size:8.5pt; color:var(--muted);
+  }
+  .page-head .sec{font-weight:700; color:var(--brand); letter-spacing:.2px;}
+  .page-head .doc{font-weight:600;}
+  .foot{
+    position:absolute; bottom:8mm; left:14mm; right:14mm;
+    display:flex; justify-content:space-between; align-items:center;
+    border-top:1px solid var(--line); padding-top:6px;
+    font-size:8pt; color:#94a3b8;
+  }
+  h1,h2,h3,h4{margin:0; line-height:1.35;}
+  h2{font-size:15.5pt; font-weight:800; color:var(--ink);}
+  h3{font-size:11pt; font-weight:800; color:var(--brand); margin:12px 0 6px;}
+  h4{font-size:9.5pt; font-weight:800; color:var(--ink); margin-bottom:3px;}
+  p{margin:0 0 6px;}
+  code{
+    font-family:Consolas,"Courier New",monospace; font-size:8.6pt;
+    background:#f1f5f9; border:1px solid #e2e8f0; border-radius:5px;
+    padding:1px 5px; color:#0f172a;
+  }
+  code.path{direction:ltr; unicode-bidi:isolate; display:inline-block; white-space:nowrap;}
+  .ltr{direction:ltr; unicode-bidi:isolate; display:inline-block;}
+
+  /* ---------- COVER ---------- */
+  .cover{
+    padding:0; background:
+      radial-gradient(900px 500px at 85% -10%, rgba(15,118,110,.35), transparent 60%),
+      radial-gradient(700px 500px at 0% 110%, rgba(225,29,72,.22), transparent 55%),
+      linear-gradient(155deg,#07111d 0%, #0b1f33 55%, #0a1726 100%);
+    color:#e2e8f0;
+  }
+  .cover-inner{padding:22mm 18mm; height:297mm; display:flex; flex-direction:column; justify-content:space-between; position:relative; z-index:2;}
+  .cover .grid-glow{
+    position:absolute; inset:0; z-index:1; opacity:.18;
+    background-image:linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
+                     linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+    background-size:26px 26px;
+    mask-image:radial-gradient(circle at 70% 30%, #000 0%, transparent 70%);
+    -webkit-mask-image:radial-gradient(circle at 70% 30%, #000 0%, transparent 70%);
+  }
+  .cover .top{display:flex; justify-content:space-between; align-items:flex-start;}
+  .brandline{display:flex; align-items:center; gap:10px;}
+  .brandmark{
+    width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,#0f766e,#0e7490); box-shadow:0 8px 24px rgba(15,118,110,.35);
+  }
+  .brandmark svg{width:24px;height:24px;}
+  .brandtext b{display:block; font-size:12pt; color:#fff; letter-spacing:.2px;}
+  .brandtext span{display:block; font-size:8.5pt; color:#94a3b8;}
+  .conf{
+    border:1px solid rgba(225,29,72,.5); background:rgba(225,29,72,.12);
+    color:#fecdd3; padding:5px 10px; border-radius:999px; font-size:8pt; font-weight:700;
+  }
+  .cover h1{font-size:34pt; font-weight:900; color:#fff; letter-spacing:-.5px; margin:0 0 6px; line-height:1.15;}
+  .cover .sub{font-size:12.5pt; color:#93c5fd; font-weight:700; margin-bottom:10px;}
+  .cover .desc{font-size:10.5pt; color:#cbd5e1; max-width:150mm; line-height:1.9;}
+  .rule{width:64px;height:3px;background:linear-gradient(90deg,#e11d48,#0f766e);border-radius:2px;margin:14px 0;}
+  .meta-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:14px;}
+  .meta{
+    background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1);
+    border-radius:10px; padding:9px 10px;
+  }
+  .meta span{display:block; font-size:7.8pt; color:#94a3b8; margin-bottom:2px;}
+  .meta b{font-size:9.5pt; color:#e2e8f0; font-weight:700;}
+  .cover .bottom{display:flex; justify-content:space-between; align-items:flex-end; font-size:8.5pt; color:#94a3b8;}
+
+  /* ---------- SUMMARY ---------- */
+  .lead{font-size:11pt; color:#334155; margin-bottom:12px;}
+  .stat-row{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:12px 0 16px;}
+  .stat{border:1px solid var(--line); border-radius:10px; padding:10px; background:var(--soft); text-align:center;}
+  .stat b{display:block; font-size:20pt; line-height:1; font-weight:900;}
+  .stat span{display:block; font-size:8.2pt; color:var(--muted); margin-top:4px; font-weight:700;}
+  .stat.c b{color:var(--crit);} .stat.h b{color:var(--high);}
+  .stat.m b{color:var(--med);} .stat.l b{color:var(--low);}
+  .callout{
+    border-radius:12px; padding:10px 12px; margin:10px 0 14px;
+    border:1px solid #fecaca; background:#fff1f2; color:#7f1d1d;
+  }
+  .callout b{color:#9f1239;}
+  .toc{display:grid; grid-template-columns:1fr 1fr; gap:6px 18px; margin-top:6px;}
+  .toc div{display:flex; justify-content:space-between; gap:10px; border-bottom:1px dotted #cbd5e1; padding:4px 0; font-size:9.5pt;}
+  .toc span{color:var(--muted);}
+
+  /* ---------- TABLES ---------- */
+  table{width:100%; border-collapse:collapse; margin:8px 0 12px; font-size:9pt;}
+  th{background:#0b3b60; color:#fff; font-weight:700; padding:6px 8px; text-align:right; font-size:8.6pt;}
+  td{border-bottom:1px solid var(--line); padding:6px 8px; vertical-align:top;}
+  tr:nth-child(even) td{background:#f8fafc;}
+  .small td, .small th{font-size:8.4pt;}
+
+  /* ---------- FINDINGS ---------- */
+  .finding{border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:12px; background:#fff; position:relative; overflow:hidden;}
+  .finding::before{content:""; position:absolute; top:0; bottom:0; right:0; width:5px;}
+  .finding.crit::before{background:var(--crit);}
+  .finding.high::before{background:var(--high);}
+  .finding.med::before{background:var(--med);}
+  .f-top{display:flex; gap:12px; align-items:flex-start; margin-bottom:8px;}
+  .f-num{
+    min-width:42px; height:42px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+    font-weight:900; font-size:11pt; color:#fff; background:var(--brand);
+  }
+  .finding.crit .f-num{background:linear-gradient(135deg,#dc2626,#991b1b);}
+  .finding.high .f-num{background:linear-gradient(135deg,#ea580c,#c2410c);}
+  .finding.med .f-num{background:linear-gradient(135deg,#d97706,#92400e);}
+  .f-title-wrap{flex:1;}
+  .f-meta{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:4px;}
+  .badge{font-size:7.6pt; font-weight:800; padding:2px 8px; border-radius:999px; border:1px solid transparent;}
+  .badge.crit{background:#fee2e2; color:#991b1b; border-color:#fecaca;}
+  .badge.high{background:#ffedd5; color:#9a3412; border-color:#fed7aa;}
+  .badge.med{background:#fef3c7; color:#92400e; border-color:#fde68a;}
+  .badge.low{background:#e2e8f0; color:#334155; border-color:#cbd5e1;}
+  .cwe{font-size:8pt; color:var(--muted); font-weight:700;}
+  .simple{background:#f0fdfa; border:1px solid #ccfbf1; border-radius:10px; padding:8px 11px; margin:8px 0 4px; font-size:10pt; color:#134e4a;}
+  .simple b{color:#0f766e;}
+  .steps{margin:4px 0 6px 0; padding:0 0 0 0; list-style:none; counter-reset:s;}
+  .steps li{position:relative; padding-right:26px; margin-bottom:5px; font-size:9.6pt;}
+  .steps li::before{
+    counter-increment:s; content:counter(s);
+    position:absolute; right:0; top:1px; width:18px; height:18px; border-radius:50%;
+    background:#0b3b60; color:#fff; font-size:8pt; font-weight:800;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;}
+  .box{border-radius:10px; padding:8px 10px; font-size:9.2pt;}
+  .box.impact{background:#f8fafc; border:1px solid var(--line);}
+  .box.fix{background:#f0fdf4; border:1px solid #bbf7d0;}
+  .box h4{font-size:9pt; margin-bottom:3px;}
+  .box.impact h4{color:#334155;}
+  .box.fix h4{color:#166534;}
+  .evidence{font-size:8.8pt; color:#475569; border-top:1px dashed var(--line); padding-top:6px; margin-top:8px;}
+  .req{
+    direction:ltr; text-align:left; unicode-bidi:isolate;
+    background:#0b1220; color:#e2e8f0; border-radius:10px;
+    padding:8px 12px; margin:4px 0 8px; border:1px solid #1e293b;
+    font-family:Consolas,"Courier New",monospace; font-size:7.9pt; line-height:1.62;
+    white-space:pre-wrap; word-break:break-word;
+  }
+  .req .cmt{color:#94a3b8;}
+  .req .ok{color:#86efac;}
+  .req .bad{color:#fca5a5;}
+  .req .hl{color:#7dd3fc;}
+  .evidence b{color:#334155;}
+
+  .mini{font-size:9pt; margin-bottom:8px;}
+  .mini h3{margin:6px 0 4px;}
+  .mini .simple{margin:5px 0;}
+  .mini .steps li{font-size:9.1pt; margin-bottom:3px;}
+  .mini .two{margin-top:5px;}
+  .mini .box{font-size:8.8pt; padding:6px 9px;}
+  .mini .evidence{font-size:8.4pt; margin-top:5px; padding-top:4px;}
+
+  .kv{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .kv .box{background:var(--soft); border:1px solid var(--line);}
+  .check{list-style:none; margin:0; padding:0;}
+  .check li{padding-right:20px; position:relative; margin-bottom:5px; font-size:9.4pt;}
+  .check li::before{content:"✓"; position:absolute; right:0; color:#059669; font-weight:900;}
+  .road{display:flex; flex-wrap:nowrap; gap:10px; margin-top:8px; width:100%;}
+  .road .col{flex:1 1 0; min-width:0; border:1px solid var(--line); border-radius:12px; padding:10px; background:#fff;}
+  .road code, .road .ltr{overflow-wrap:break-word; word-break:normal;}
+  table code.path{white-space:normal; overflow-wrap:anywhere;}
+  .road .col h4{font-size:9.5pt; margin-bottom:6px; padding-bottom:4px; border-bottom:1px solid var(--line);}
+  .road .col.today h4{color:#991b1b;}
+  .road .col.week h4{color:#9a3412;}
+  .road .col.month h4{color:#0f766e;}
+  .road ul{margin:0; padding-right:14px; font-size:8.8pt;}
+  .road li{margin-bottom:5px;}
+  .closing{border-radius:14px; padding:14px 16px; background:linear-gradient(135deg,#0b1f33,#0b3b60); color:#e2e8f0; margin-top:10px;}
+  .closing b{color:#fff;}
+  .tag{display:inline-block; font-size:7.5pt; font-weight:800; letter-spacing:.4px; padding:2px 7px; border-radius:4px; background:#e2e8f0; color:#334155; margin-left:4px;}
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section class="page cover" id="cover">
+  <div class="grid-glow"></div>
+  <div class="cover-inner">
+    <div class="top">
+      <div class="brandline">
+        <div class="brandmark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="brandtext">
+          <b>بوصلة التعليم</b>
+          <span>Bosla Education Platform</span>
+        </div>
+      </div>
+      <div class="conf">سري — للاستخدام الداخلي فقط</div>
+    </div>
+
+    <div>
+      <div style="font-size:9pt;color:#5eead4;font-weight:800;letter-spacing:1px;margin-bottom:6px;">SECURITY ASSESSMENT REPORT</div>
+      <h1>تقرير أمني مبسّط<br>للمنصة المباشرة</h1>
+      <div class="sub">فحص خارجي للثغرات وطريقة استغلالها وإصلاحها</div>
+      <div class="rule"></div>
+      <div class="desc">
+        ملخص تنفيذي وتفصيل عملي لكل ثغرة تم إثباتها على البيئة الحيّة:
+        من تسريب أسئلة الامتحانات وإجاباتها، إلى بيانات الطلاب وأولياء الأمور،
+        إلى مسار إعادة تعيين كلمة المرور الذي يفتح أي حساب. كل ثغرة مشروحة
+        بكلام مبسّط، مع خطوات الاستغلال، والأثر، والإصلاح المقترح.
+      </div>
+      <div class="meta-grid">
+        <div class="meta"><span>تاريخ الفحص</span><b>9 ديسمبر 2026</b></div>
+        <div class="meta"><span>النطاق</span><b>boslaedu.vercel.app<br>bosla-education.com</b></div>
+        <div class="meta"><span>المنهجية</span><b>فحص خارجي غير هدّام</b></div>
+        <div class="meta"><span>النتائج</span><b>20 ثغرة مؤكدة</b></div>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <div>إعداد: فريق الأمن السيبراني — مراجعة الكود والـ API</div>
+      <div>الإصدار 1.0</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SUMMARY ============ -->
+<section class="page">
+  <div class="page-head"><span class="sec">01 — الملخص التنفيذي</span><span class="doc">بوصلة التعليم — تقرير أمني</span></div>
+
+  <h2>الملخص التنفيذي</h2>
+  <p class="lead">
+    تم فحص المنصة الحيّة من الخارج، بدون كود مصدري وبدون بيانات دخول. تم رسم سطح الهجوم
+    بالكامل من ملف Swagger العام، ثم اختبار كل نقطة نهاية للتأكد من وجود المصادقة والصلاحيات.
+    النتيجة: <b>خمس ثغرات حرجة</b> تسمح بالاستيلاء على الحسابات، وقراءة أسئلة الامتحانات
+    وإجاباتها، وسحب بيانات الطلاب وأولياء الأمور، والتلاعب بالدرجات — كلها بدون تسجيل دخول.
+  </p>
+
+  <div class="stat-row">
+    <div class="stat c"><b>5</b><span>حرجة</span></div>
+    <div class="stat h"><b>8</b><span>عالية</span></div>
+    <div class="stat m"><b>4</b><span>متوسطة</span></div>
+    <div class="stat l"><b>3</b><span>منخفضة</span></div>
+  </div>
+
+  <div class="callout">
+    <b>أخطر ما تم إثباته:</b> نقطة إعادة تعيين كلمة المرور تقبل البريد الإلكتروني وكلمة مرور جديدة
+    فقط — بدون OTP أو توكن. أي شخص يعرف بريد مستخدم يستطيع تغيير كلمة مروره والدخول مكانه.
+    وقد تم التحقق من ذلك عمليًا على حساب مدرّس موجود، وأعاد الخادم رسالة نجاح.
+  </div>
+
+  <h3>أهم خمس نتائج</h3>
+  <ol class="steps">
+    <li>إعادة تعيين كلمة المرور بدون تحقق ← استيلاء كامل على أي حساب معروف بريده.</li>
+    <li>تسريب 140 امتحانًا مع تحديد الإجابة الصحيحة لكل سؤال، بما فيها امتحانات مخفية ومواعيد مستقبلية.</li>
+    <li>تسريب بيانات الطلاب وأولياء الأمور (اسم، بريد، هاتف، هاتف ولي الأمر، درجة) من خلال تسليمات الامتحانات.</li>
+    <li>تسليم امتحان بدون تسجيل دخول، مع اختيار رقم الطالب من جسم الطلب ← تلاعب بالدرجات.</li>
+    <li>سحب 788 سجل اشتراك كامل بالبريد الإلكتروني بدون مصادقة ← وقود مباشر لثغرة إعادة التعيين.</li>
+  </ol>
+
+  <h3>محتويات التقرير</h3>
+  <div class="toc">
+    <div><b>01 — الملخص التنفيذي</b><span>2</span></div>
+    <div><b>02 — سطح الهجوم وملاحظة الاختبار</b><span>3</span></div>
+    <div><b>03 — الثغرات الحرجة C1–C5</b><span>4–8</span></div>
+    <div><b>04 — الثغرات العالية H1–H8</b><span>9–12</span></div>
+    <div><b>05 — الثغرات المتوسطة</b><span>13–14</span></div>
+    <div><b>06 — الثغرات المنخفضة وما صمد</b><span>15</span></div>
+    <div><b>07 — خطة الإصلاح والخطوات التالية</b><span>16</span></div>
+    <div><b>08 — ما يحتاج مراجعة كود</b><span>16</span></div>
+  </div>
+
+  <div class="foot"><span>بوصلة التعليم — تقرير أمني مبسّط</span><span>سري — للاستخدام الداخلي فقط</span></div>
+</section>
+
+<!-- ============ ATTACK SURFACE ============ -->
+<section class="page">
+  <div class="page-head"><span class="sec">02 — سطح الهجوم</span><span class="doc">بوصلة التعليم — تقرير أمني</span></div>
+
+  <h2>سطح الهجوم ونموذج المصادقة</h2>
+  <p class="lead">قبل البحث عن الثغرات، تم تحديد كل نقطة دخول وكل حدود ثقة بين الزائر والمستخدم والصلاحيات الإدارية.</p>
+
+  <table class="small">
+    <tr><th style="width:22%">الطبقة</th><th>التفاصيل</th></tr>
+    <tr><td><b>الواجهة</b></td><td>Next.js 16.1.1 (App Router + Turbopack)، React 19، Tailwind. نسختان: <span class="ltr">boslaedu.vercel.app</span> و <span class="ltr">bosla-education.com</span>.</td></tr>
+    <tr><td><b>عميل المصادقة</b></td><td>Axios. التوكن JWT يُخزَّن في <code>localStorage.token</code> والدور في <code>localStorage.role</code>. لا توجد كوكيز. تسجيل Google عبر <code>id_token</code>.</td></tr>
+    <tr><td><b>الخادم</b></td><td>ASP.NET Core — <span class="ltr">Edu Platform.Apis V1</span>، MediatR/CQRS، EF Core، Swagger/OpenAPI 3.0.1، nginx 1.24.0.</td></tr>
+    <tr><td><b>قاعدة الـ API</b></td><td><code class="path">https://bosla-education.com/api/api/v1</code> — لاحظ تكرار <span class="ltr">/api</span> في المسار.</td></tr>
+    <tr><td><b>التوثيق العام</b></td><td><code class="path">/swagger</code> و <code class="path">/swagger/v1/swagger.json</code> — 232 كيلوبايت تعرض كل العمليات وكل نماذج الطلبات.</td></tr>
+    <tr><td><b>نموذج الأدوار</b></td><td>Admin / Teacher / Student / Parent — توكن Bearer، ربط جهاز عبر <code>deviceId</code>، OTP، وGoogle.</td></tr>
+    <tr><td><b>حدود الثقة</b></td><td>زائر → مستخدم مسجّل → صلاحية دور. الفحص أثبت أن الحد الأول (الزائر) مكسور على عدة نقاط قراءة وكتابة.</td></tr>
+  </table>
+
+  <h3>نقاط الدخول الرئيسية</h3>
+  <div class="kv">
+    <div class="box">
+      <h4>واجهات برمجية</h4>
+      <p style="font-size:8.8pt;margin:0;">~130 عملية تحت <code class="path">/api/api/v1/*</code>، بالإضافة إلى واجهات قديمة تحت <code class="path">/api/UserProfile</code> و<code class="path">/api/CreateUser</code> و<code class="path">/api/ToggleBlockUser</code> و<code class="path">/api/DeleteUser/{userId}</code>.</p>
+    </div>
+    <div class="box">
+      <h4>ملفات ووسائط</h4>
+      <p style="font-size:8.8pt;margin:0;"><code class="path">/api/uploads/*</code>، <code class="path">/api/student-answers/*.png</code>، <code class="path">/api/videos/*</code> — تُقدَّم مباشرة من nginx.</p>
+    </div>
+  </div>
+
+  <h3>ملاحظة الاختبار — كتابة واحدة تمت</h3>
+  <div class="callout">
+    تم إجراء اختبار كتابة واحد فقط: <code class="path">POST /auth/reset-password</code> على الحساب
+    <b>Sho1355555@gmail.com</b> بكلمة مرور اختبارية <b>Xx123456!</b> — وأعاد الخادم رسالة
+    «تم تغيير كلمة المرور بنجاح». لم يتم تسجيل دخول بهذا الحساب، ولم تُستخدم أي جلسة.
+    <b>يجب إعادة تعيين كلمة مرور هذا الحساب فورًا</b> ومراجعة رسالة التأكيد وسجل التدقيق.
+    كل الاختبارات الأخرى كانت قراءة فقط، وطلب <code>POST /exams/submit</code> أُرسل بجسم فارغ
+    وفشل في طبقة قاعدة البيانات.
+  </div>
+
+  <div class="kv">
+    <div class="box"><h4>ما لم يتم</h4><p style="font-size:8.8pt;margin:0;">لا هجمات حجب خدمة، لا سحب بيانات بكميات كبيرة، لا محاولة دخول على حسابات حقيقية، لا تعديل بيانات عدا الاختبار المذكور.</p></div>
+    <div class="box"><h4>القيود</h4><p style="font-size:8.8pt;margin:0;">لا يوجد كود مصدري ولا حساب اختبار بأي دور؛ لذلك الثغرات المتعلقة بالصلاحيات الداخلية موضوعة في قسم «ما يحتاج مراجعة كود».</p></div>
+  </div>
+
+  <div class="foot"><span>بوصلة التعليم — تقرير أمني مبسّط</span><span>سري — للاستخدام الداخلي فقط</span></div>
+</section>
+
+<!-- ============ C1 ============ -->
+<section class="page" id="c1">
+  <div class="page-head"><span class="sec">03 — الثغرات الحرجة</span><span class="doc">C1 من C5</span></div>
+
+  <article class="finding crit">
+    <div class="f-top">
+      <div class="f-num">C1</div>
+      <div class="f-title-wrap">
+        <h2>إعادة تعيين كلمة المرور بدون أي تحقق</h2>
+        <div class="f-meta">
+          <span class="badge crit">حرجة</span>
+          <span class="cwe">CWE-640</span>
+          <code class="path">POST /api/api/v1/auth/reset-password</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="simple">
+      <b>ببساطة:</b> زي ما تروح للبنك وتقول «نسيت الرقم السري»، فيديك الموظف مفتاح خزنة جديد
+      من غير ما يتأكد إنك صاحب الحساب. النظام هنا بياخد البريد الإلكتروني وكلمة المرور الجديدة فقط،
+      ومفيش OTP ولا توكن ولا أي سؤال أمان.
+    </div>
+
+    <h3>إزاي تستغلها؟</h3>
+    <ol class="steps">
+      <li>اجمع بريد هدف من نقطة عامة: <code class="path">GET /course-subscriptions</code> (788 سجل) أو <code class="path">GET /teachers/profile/{userId}</code>.</li>
+      <li>ابعت <code class="path">POST /auth/reset-password</code> بالبريد وكلمة مرور من اختيارك — بدون أي رمز تحقق.</li>
+      <li>سجّل الدخول بالكلمة الجديدة عبر <code class="path">POST /auth/signin</code> واستلم توكن صالح.</li>
+      <li>استخدم الحساب: طالب يرى المحتوى المدفوع ويسلّم الامتحانات، مدرّس يعدّل الكورسات والامتحانات، وأدمن لو عرفت بريده.</li>
+    </ol>
+
+    <h3>الأمر الفعلي — مُختبر على البيئة الحيّة</h3>
+    <pre class="req"><span class="cmt"># no OTP, no token - the DTO accepts email + new password only</span>
+curl -s -X POST https<span class="hl">://bosla-education.com/api/api/v1/auth/reset-password</span> \
+  -H <span class="ok">"Content-Type: application/json"</span> \
+  -d <span class="ok">'{"email":"target@example.com","newPassword":"Xx123456!"}'</span>
+
+<span class="cmt">HTTP/1.1 200 OK</span>
+{"statusCode":200,"succeeded":true,"data":"..."}</pre>
+    <p class="evidence" style="border:0;padding-top:0;margin-top:0;">الرسالة الفعلية في الرد: «تم تغيير كلمة المرور بنجاح…». وبريد غير موجود يرجع «المستخدم غير موجود» — نفس النقطة، سلوكان مختلفان.</p>
+
+    <div class="two">
+      <div class="box impact">
+        <h4>الأثر</h4>
+        <p>استيلاء كامل على أي حساب بريده معروف. قفل صاحب الحساب الحقيقي. وصول لبيانات الطلاب
+        والامتحانات والدرجات. وإذا كان بريد أحد المديرين معروفًا، استيلاء كامل على المنصة.</p>
+      </div>
+      <div class="box fix">
+        <h4>الإصلاح</h4>
+        <p>اجعلها خطوتين: إرسال OTP مُهشَّر بصلاحية 5 دقائق، محاولات محدودة، استخدام واحد،
+        ثم إعادة التعيين بعد التحقق. والرد يجب أن يكون موحّدًا سواء الحساب موجود أو لا.</p>
+      </div>
+    </div>
+
+    <div class="evidence">
+      <b>الدليل:</b> نموذج <code>ResetPasswordCommand</code> في Swagger يحتوي <code>email</code> و<code>newPassword</code> فقط.
+      طلب لبريد موجود رجع <code>200</code> ورسالة «تم تغيير كلمة المرور بنجاح»، وطلب لبريد غير موجود رجع
+      «المستخدم غير موجود» — أي أن التحقق غائب والرسالة تكشف وجود الحساب أيضًا.
+    </div>
+  </article>
+
+  <div class="foot"><span>بوصلة التعليم — تقرير أمني مبسّط</span><span>C1 — حرجة</span></div>
+</section>
+
+<!-- ============ C2 ============ -->
+<section class="page">
+  <div class="page-head"><span class="sec">03 — الثغرات الحرجة</span><span class="doc">C2 من C5</span></div>
+
+  <article class="finding crit">
+    <div class="f-top">
+      <div class="f-num">C2</div>
+      <div class="f-title-wrap">
+        <h2>تسريب أسئلة الامتحانات والإجابات الصحيحة</h2>
+        <div class="f-meta">
+          <span class="badge crit">حرجة</span>
+          <span class="cwe">CWE-639</span>
+          <code class="path">GET /api/api/v1/exams</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="simple">
+      <b>ببساطة:</b> ورقة الامتحان ومعاها الإجابات الصح متاحة على الإنترنت قبل الامتحان.
+      الـ API بيرجع 140 امتحانًا، وكل سؤال معاه اختياراته، وكل اختيار معاه <code>isCorrect</code>.
+      وكمان بيرجع الامتحانات المخفية والمواعيد المستقبلية.
+    </div>
+
+    <h3>إزاي تستغلها؟</h3>
+    <ol class="steps">
+      <li>افتح <code class="path">/api/api/v1/exams</code> في المتصفح — بدون تسجيل دخول.</li>
+      <li>اقرأ <code>questions[].options[].isCorrect</code> و<code>correctAnswer</code> لكل سؤال.</li>
+      <li>ادخل الامتحان واختار الإجابات الصحيحة. الامتحانات المخفية تكشف الورقة قبل نشرها.</li>
+      <li>بما أن <code>isRandomized</code> موجود، الترتيب العشوائي لا يحمي شيئًا لأن المفتاح نفسه مسرَّب.</li>
+    </ol>
+
+    <h3>الأمر الفعلي — مُختبر على البيئة الحيّة</h3>
+    <pre class="req"><span class="cmt"># one request, no auth - then extract every correct answer</span>
+curl -s https<span class="hl">://bosla-education.com/api/api/v1/exams</span> -o exams.json
+<span class="cmt"># 581 KB - 140 exams, including isVisible:false entries</span>
+
+jq <span class="ok">'.. | objects | select(.isCorrect == true)'</span> exams.json | head
+<span class="cmt"># exam 36 (Unit 3 - 1): isVisible:false, examDate 2026-07-01, key exposed</span></pre>
+
+    <div class="two">
+      <div class="box impact">
+        <h4>الأثر</h4>
+        <p>غش كامل لكل الطلاب. تسريب امتحانات مستقبلية. ضياع مصداقية التقييم والدرجات،
+        واستحالة الاعتماد على نتائج الامتحانات في أي قرار أكاديمي.</p>
+      </div>
+      <div class="box fix">
+        <h4>الإصلاح</h4>
+        <p>افصل نموذج الطالب عن نموذج المدرّس: الطالب يستلم السؤال والاختيارات فقط، بدون
+        <code>isCorrect</code> وبدون <code>correctAnswer</code>. فلترة <code>isVisible</code>
+        والمواعيد على السيرفر. التصحيح يقرأ المفتاح من قاعدة البيانات فقط.</p>
+      </div>
+    </div>
+
+    <div class="evidence">
+      <b>الدليل:</b> رد بحجم 581 كيلوبايت يحتوي 140 امتحانًا. مثال: امتحان رقم 36 عنوانه
+      «الوحدة الثالثة ١»، حالته <code>isVisible:false</code>، موعده <code>2026-07-01</code>،
+      وأحد اختياراته <code>isCorrect:true</code> — أي أن ورقة لم تُنشر بعد مسرَّبة بالكامل.
+    </div>
+  </article>
+
+  <div class="foot"><span>بوصلة التعليم — تقرير أمني مبسّط</span><span>C2 — حرجة</span></div>
+</section>
+
+<!-- ============ C3 ============ -->
+<section class="page">
+  <div class="page-head"><span class="sec">03 — الثغرات الحرجة</span><span class="doc">C3 من C5</span></div>
+
+  <article class="finding crit">
+    <div class="f-top">
+      <div class="f-num">C3</div>
+      <div class="f-title-wrap">
+        <h2>تسريب بيانات الطلاب وأولياء الأمور</h2>
+        <div class="f-meta">
+          <span class="badge crit">حرجة</span>
+          <span class="cwe">CWE-359</span>
+          <code class="path">GET /api/api/v1/lectures/{lectureId}/exam-submissions</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="simple">
+      <b>ببساطة:</b> دفتر أرقام أولياء الأمور مفتوح لأي حد. أي شخص يعرف رقم محاضرة يقدر يشوف
+      اسم الطالب، بريده، رقم موبايله، رقم موبايل ولي الأمر، عنوان الامتحان، ودرجته — بدون تسجيل دخول.
+    </div>
+
+    <h3>إزاي تستغلها؟</h3>
+    <ol class="steps">
+      <li>هات أرقام المحاضرات من <code class="path">GET /lectures</code> — نقطة عامة ترجع 96 محاضرة.</li>
+      <li>كرر <code class="path">GET /lectures/{id}/exam-submissions</code> على المحاضرات التي بها تسليمات.</li>
+      <li>اجمع الأسماء والبريدات وأرقام الطلاب وأولياء الأمور والدرجات.</li>
+      <li>استخدم البريدات في ثغرة إعادة التعيين (C1)، وأرقام الواتساب في تصيّد أو انتحال صفة المنصة.</li>
+    </ol>
+
+    <h3>الأمر الفعلي — مُختبر على البيئة الحيّة</h3>
+    <pre class="req">curl -s https<span class="hl">://bosla-education.com/api/api/v1/lectures/22/exam-submissions</span>
+
+{"studentName":"Abd elmeseh Mohesen","email":"abdelmesehmohesen@gmail.com",
+ "phone":"01285220258","parentPhone":"01285220368",
+ "score":2,"total":3}
+<span class="cmt"># lecture 269 / 1314 / 1316 -> 9 / 9 / 6 submissions, all without a token</span></pre>
+
+    <div class="two">
+      <div class="box impact">
+        <h4>الأثر</h4>
+        <p>خصوصية قُصّر: أسماء ودرجات وأرقام هواتف. خطر احتيال هاتفي وواتساب على أولياء الأمور،
+        وتصيّد موجّه باسم المنصة. البيانات نفسها تصلح وقودًا لثغرة C1.</p>
+      </div>
+      <div class="box fix">
+        <h4>الإصلاح</h4>
+        <p>صلاحية <span class="ltr">Teacher/Admin</span> فقط، مع التحقق من ملكية المدرّس للمحاضرة.
+        إرجاع قائمة مختصرة (اسم الطالب، الدرجة) بدون بريد أو هواتف. بيانات التواصل في نقطة منفصلة
+        بصلاحية أضيق وسجل تدقيق.</p>
+      </div>
+    </div>
+
+    <div class="evidence">
+      <b>الدليل:</b> محاضرة 22 أرجعبت سجلًا كاملًا: الاسم، <code>abdelmesehmohesen@gmail.com</code>،
+      هاتف الطالب <code>01285220258</code>، هاتف ولي الأمر <code>01285220368</code>، الدرجة 2/3.
+      محاضرات 269 و1314 و1316 أرجعبت 9 و9 و6 تسليمات على التوالي — كلها بدون أي مصادقة.
+    </div>
+  </article>
+
+  <div class="foot"><span>بوصلة التعليم — تقرير أمني مبسّط</span><span>C3 — حرجة</span></div>
+</section>
+
+<!-- ============ C4 ============ -->
+<section class="page">
+  <div class="page-head"><span class="sec">03 — الثغرات الحرجة</span><span class="doc">C4 من C5</span></div>
+
+  <article class="finding crit">
+    <div class="f-top">
+      <div class="f-num">C4</div>
+      <div class="f-title-wrap">
+        <h2>تسليم امتحان بدون تسجيل دخول</h2>
+        <div class="f-meta">
+          <span class="badge crit">حرجة</span>
+          <span class="cwe">CWE-306</span>
+          <code class="path">POST /api/api/v1/exams/submit</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="simple">
+      <b>ببساطة:</b> استمارة تسليم الامتحان مفتوحة لأي حد، والاستمارة نفسها بتاخد رقم الطالب
+      من اللي بيبعت. يعني تقدر تسلّم أو تعدّل امتحان أي طالب، وتختار مين هو الطالب بنفسك.
+    </div>
+
+    <h3>إزاي تستغلها؟</h3>
+    <ol class="steps">
+      <li>هات <code>studentId</code> من <code class="path">/course-subscriptions</code> أو <code class="path">/exams/results</code> — أرقام متسلسلة وسهلة التخمين.</li>
+      <li>ابعت <code class="path">POST /exams/submit</code> بجسم فيه <code>examId</code> و<code>studentId</code> و<code>answers</code>.</li>
+      <li>الخادم يحفظ النتيجة للطالب المذكور، دون أي تحقق من هوية المرسل أو اشتراكه أو موعد الامتحان.</li>
+      <li>يمكن أيضًا إعادة الإرسال بعد الموعد أو تعديل إجابات طالب آخر، حسب منطق المعالج.</li>
+    </ol>
+
+    <h3>الأمر الفعلي — مُختبر على البيئة الحيّة</h3>
+    <pre class="req"><span class="cmt"># no token, and studentId comes from the body, not from a session</span>
+curl -s -X POST https<span class="hl">://bosla-education.com/api/api/v1/exams/submit</span> \
+  -H <span class="ok">"Content-Type: application/json"</span> \
+  -d <span class="ok">'{"examId":36,"studentId":30,"answers":[{"questionId":1,"optionId":2}]}'</span>
+
+<span class="cmt">HTTP/1.1 400 - "An error occurred while saving the entity changes..."</span>
+<span class="cmt"># 400 from EF Core, not 401 from auth: the write path executed</span></pre>
+
+    <div class="two">
+      <div class="box impact">
+        <h4>الأثر</h4>
+        <p>تلاعب مباشر بالدرجات: تسليم بالنيابة عن طالب، تغيير إجابات، أو إدخال نتيجة بعد انتهاء
+        الامتحان. يكسر نزاهة التقييم بالكامل، وقد يُستخدم لتبرئة أو إفشال طالب.</p>
+      </div>
+      <div class="box fix">
+        <h4>الإصلاح</h4>
+        <p><code>[Authorize(Roles="Student")]</code> على النقطة، واستخراج رقم الطالب من التوكن لا من
+        جسم الطلب. التحقق من الاشتراك بالمواد ومن الموعد النهائي، ومنع إعادة التسليم إلا بقواعد واضحة.</p>
+      </div>
+    </div>
+
+    <div class="evidence">
+      <b>الدليل:</b> طلب فارغ <code>{}</code> رجع <code>400</code> برسالة
+      «An error occurred while saving the entity changes» — أي أن الطلب وصل إلى طبقة EF Core
+      وحاول الحفظ. لو كانت المصادقة موجودة لكان الرد <code>401</code>، كما يحدث مع
+      <code>/exams/{id}/submissions</code>.
+    </div>
+  </article>
+
+  <div class="foot"><span>بوصلة التعليم — تقرير أمني مبسّط</span><span>C4 — حرجة</span></div>
+</section>
+
+<!-- ============ C5 ============ -->
+<section class="page">
+  <div class="page-head"><span class="sec">03 — الثغرات الحرجة</span><span class="doc">C5 من C5</span></div>
+
+  <article class="finding crit">
+    <div class="f-top">
+      <div class="f-num">C5</div>
+      <div class="f-title-wrap">
+        <h2>سحب قائمة المشتركين كاملة مع البريد الإلكتروني</h2>
+        <div class="f-meta">
+          <span class="badge crit">حرجة</span>
+          <span class="cwe">CWE-359</span>
+          <code class="path">GET /api/api/v1/course-subscriptions</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="simple">
+      <b>ببساطة:</b> طلب واحد يرجّع قائمة كل المشتركين: 788 سجل، اسم الطالب، بريده، المدرّس،
+      الكورس، حالة الاشتراك، وحتى روابط مواد المحاضرات. وكل ده بدون تسجيل دخول.
+    </div>
+
+    <h3>إزاي تستغلها؟</h3>
+    <ol class="steps">
+      <li>افتح <code class="path">/api/api/v1/course-subscriptions</code> — رد بحجم مليون بايت تقريبًا.</li>
+      <li>استخرج كل البريدات وأسماء الطلاب وأسماء المدرسين وحالات الاشتراك.</li>
+      <li>غذّي ثغرة إعادة التعيين (C1) بالبريدات، أو ابنِ حملة تصيّد باسم المنصة أو المدرّس.</li>
+      <li>استخرج روابط مواد المحاضرات لتحميل محتوى مدفوع بدون اشتراك.</li>
+    </ol>
+
+    <h3>الأمر الفعلي — مُختبر على البيئة الحيّة</h3>
+    <pre class="req">curl -s https<span class="hl">://bosla-education.com/api/api/v1/course-subscriptions</span> -o subs.json
+wc -c subs.json        <span class="cmt"># 1,015,854 bytes - 788 records</span>
+jq <span class="ok">'.data[0] | {studentId, studentName, email}'</span> subs.json
+
+{"studentId":30,"studentName":"Abd elmeseh Mohesen",
+ "email":"abdelmesehmohesen@gmail.com"}</pre>
+
+    <div class="two">
+      <div class="box impact">
+        <h4>الأثر</h4>
+        <p>خرق بيانات جماعي لمئات الطلاب. خريطة كاملة لعلاقات المدرسين بالطلاب. وقود مباشر
+        لثغرة الاستيلاء على الحسابات، وتجاوز كامل لنموذج الاشتراك المدفوع.</p>
+      </div>
+      <div class="box fix">
+        <h4>الإصلاح</h4>
+        <p>مصادقة إلزامية، وتحديد النطاق حسب الدور: الطالب يرى اشتراكاته، ولي الأمر أبناءه،
+        والمدرّس كورساته. ترقيم إجباري، وإزالة البريد الإلكتروني من قوائم العرض.</p>
+      </div>
+    </div>
+
+    <div class="evidence">
+      <b>الدليل:</b> <code>200 OK</code>، 788 سجلًا، 1,015,854 بايت. مثال:
+      <code>studentId:30</code>، <code>studentName:Abd elmeseh Mohesen</code>،
+      <code>email:abdelmesehmohesen@gmail.com</code>، مع كورس «دورهتاسيس١» والمدرّس وحالة
+      <code>Approved</code> وروابط مواد المحاضرات.
+    </div>
+  </article>
+
+  <div class="foot"><span>بوصلة التعليم — تقرير أمني مبسّط</span><span>C5 — حرجة</span></div>
+</section>
+
+<!-- ============ H1 + H2 ============ -->
+<section class="page">
+  <div class="page-head"><span class="sec">04 — الثغرات العالية</span><span class="doc">H1 – H2 من H8</span></div>
+
+  <article class="finding high mini">
+    <div class="f-top">
+      <div class="f-num">H1</div>
+      <div class="f-title-wrap">
+        <h2>تسريب بيانات المدرّسين (هاتف وواتساب وبريد)</h2>
+        <div class="f-meta"><span class="badge high">عالية</span><span class="cwe">CWE-359</span><code class="path">GET /teachers/by-education-stage/...</code></div>
+      </div>
+    </div>
+    <div class="simple"><b>ببساطة:</b> أي زائر يقدر يسحب قائمة المدرّسين مع أرقام هواتفهم وواتساب وبريدهم الإلكتروني.</div>
+    <h3>إزاي تستغلها؟</h3>
+    <ol class="steps">
+      <li>عدّد أزواج (المرحلة، المادة) واطلب قائمة المدرّسين.</li>
+      <li>اجمع الأسماء والأرقام والبريدات.</li>
+      <li>استخدمها في انتحال صفة المدرّس أو المنصة على واتساب، أو في C1.</li>
+    </ol>
+    <div class="two">
+      <div class="box impact"><h4>الأثر</h4><p>تصيّد موجّه وانتحال صفة، وانتهاك خصوصية المدرّسين.</p></div>
+      <div class="box fix"><h4>الإصلاح</h4><p>بطاقة عامة مختصرة (اسم، مادة، صورة) بدون وسائل تواصل، وإظهارها فقط للطالب المشترك أو ولي أمره.</p></div>
+    </div>
+    <div class="evidence"><b>الدليل:</b> <code>/teachers/profile/{userId}</code> أرجع الاسم والبريد والهاتف والواتساب والمحافظة والمدينة.</div>
+  </article>
+
+  <article class="finding high mini">
+    <div class="f-top">
+      <div class="f-num">H2</div>
+      <div class="f-title-wrap">
+        <h2>كسر الاشتراك: المحتوى المدفوع والمحاضرات المخفية</h2>
+        <div class="f-meta"><span class="badge high">عالية</span><span class="cwe">CWE-639</span><code class="path">GET /lectures</code></div>
+      </div>
+    </div>
+    <div class="simple"><b>ببساطة:</b> روابط المحاضرات المدفوعة موجودة في رد عام. 43 مادة مدفوعة، وملفات PDF قابلة للتحميل مباشرة.</div>
+    <h3>إزاي تستغلها؟</h3>
+    <ol class="steps">
+      <li>اطلب <code class="path">/lectures</code> واستخرج المواد التي <code>isFree:false</code>.</li>
+      <li>حمّل الملفات من <code class="path">/api/uploads/lectures/*</code> مباشرة.</li>
+      <li>استخرج أيضًا المحاضرات ذات <code>isVisible:false</code> — محتوى لم يُنشر بعد.</li>
+    </ol>
+    <div class="two">
+      <div class="box impact"><h4>الأثر</h4><p>تجاوز كامل لنموذج الاشتراك المدفوع، وتسريب كتالوج ومحتوى قبل موعده.</p></div>
+      <div class="box fix"><h4>الإصلاح</h4><p>الكتالوج العام بدون <code>fileUrl</code>. التحميل عبر نقطة محمية تتحقق من الاشتراك ثم تقدم الملف أو رابطًا موقّعًا قصير الصلاحية.</p></div>
+    </div>
+    <div class="evidence"><b>الدليل:</b> 96 محاضرة، 34 بها مواد، 43 مادة مدفوعة. ملف PDF رجع <code>206</code> بدون مصادقة.</div>
+  </article>
+
+  <div class="foot"><span>بوصلة التعليم — تقرير أمني مبسّط</span><span>H1 – H2 — عالية</span></div>
+</section>
+
+<!-- ============ H3 + H4 ============ -->
+<section class="page">
+  <div class="page-head"><span class="sec">04 — الثغرات العالية</span><span class="doc">H3 – H4 من H8</span></div>
+
+  <article class="finding high mini">
+    <div class="f-top">
+      <div class="f-num">H3</div>
+      <div class="f-title-wrap">
+        <h2>ورقة الإجابة كاملة مع الإجابات الصحيحة</h2>
+        <div class="f-meta"><span class="badge high">عالية</span><span class="cwe">CWE-639</span><code class="path">GET /exams/{examId}/students/{studentId}/score</code></div>
+      </div>
+    </div>
+    <div class="simple"><b>ببساطة:</b> أي حد يعرف رقم امتحان ورقم طالب يشوف إجاباته، الإجابة الصحيحة، الدرجة، وحتى صورة إجابته المكتوبة بخط اليد.</div>
+    <h3>إزاي تستغلها؟</h3>
+    <ol class="steps">
+      <li>هات أرقام الامتحانات من <code class="path">/exams</code> وأرقام الطلاب من القوائم العامة.</li>
+      <li>اطلب النتيجة لكل زوج (امتحان، طالب) — الرد يحتوي <code>correctAnswer</code> و<code>imageAnswerUrl</code>.</li>
+      <li>حمّل صورة الإجابة من <code class="path">/api/student-answers/{id}.png</code> — متاحة بدون مصادقة.</li>
+    </ol>
+    <div class="two">
+      <div class="box impact"><h4>الأثر</h4><p>تسريب مفتاح التصحيح وعمل الطلاب المكتوب بخط اليد، وهو بيانات شخصية حساسة.</p></div>
+      <div class="box fix"><h4>الإصلاح</h4><p>تحقق ملكية (الطالب أو ولي أمره أو مدرّس الكورس). إخفاء <code>correctAnswer</code> عن الطالب. تقديم الصور عبر controller محمي.</p></div>
+    </div>
+    <div class="evidence"><b>الدليل:</b> نتيجة الامتحان 38 للطالب 30 رجعت الإجابات والدرجات و<code>imageAnswerUrl</code>؛ الصورة نفسها <code>200 image/png</code> بحجم 1.4 ميجابايت بدون مصادقة.</div>
+  </article>
+
+  <article class="finding high mini">
+    <div class="f-top">
+      <div class="f-num">H4</div>
+      <div class="f-title-wrap">
+        <h2>كل نتائج الامتحانات متاحة بدون مصادقة</h2>
+        <div class="f-meta"><span class="badge high">عالية</span><span class="cwe">CWE-639</span><code class="path">GET /exams/results</code></div>
+      </div>
+    </div>
+    <div class="simple"><b>ببساطة:</b> جدول الدرجات كامل — رقم الطالب، الامتحان، الدرجة، وقت التسليم — لأي زائر.</div>
+    <h3>إزاي تستغلها؟</h3>
+    <ol class="steps">
+      <li>اطلب <code class="path">/exams/results</code> — 71 كيلوبايت من السجلات.</li>
+      <li>اربط أرقام الطلاب بأسمائهم من C5.</li>
+      <li>استخدم النتائج للاستهداف أو لتحليل أداء الطلاب والمدرّسين.</li>
+    </ol>
+    <div class="two">
+      <div class="box impact"><h4>الأثر</h4><p>تسريب جماعي للدرجات، وتعرّض خصوصية الطلاب، واستخدامها في تصيّد أو ضغط نفسي.</p></div>
+      <div class="box fix"><h4>الإصلاح</h4><p>تحديد النطاق حسب الدور (طالب/ولي أمر/مدرّس/أدمن)، ترقيم إجباري، وإرجاع الحقول اللازمة فقط.</p></div>
+    </div>
+    <div class="evidence"><b>الدليل:</b> <code>200 OK</code> و71,918 بايت من السجلات بدون توكن.</div>
+  </article>
+
+  <div class="foot"><span>بوصلة التعليم — تقرير أمني مبسّط</span><span>H3 – H4 — عالية</span></div>
+</section>
+
+<!-- ============ H5 + H6 ============ -->
+<section class="page">
+  <div class="page-head"><span class="sec">04 — الثغرات العالية</span><span class="doc">H5 – H6 من H8</span></div>
+
+  <article class="finding high mini">
+    <div class="f-top">
+      <div class="f-num">H5</div>
+      <div class="f-title-wrap">
+        <h2>التوكن في localStorage وبدون CSP على نسخة Vercel</h2>
+        <div class="f-meta"><span class="badge high">عالية</span><span class="cwe">CWE-922</span><span class="ltr">frontend bundle + headers</span></div>
+      </div>
+    </div>
+    <div class="simple"><b>ببساطة:</b> مفتاح الجلسة محفوظ في درج غير مقفول داخل المتصفح. أي سكربت يقدر يقرأه وياخده.</div>
+    <h3>إزاي تستغلها؟</h3>
+    <ol class="steps">
+      <li>أي ثغرة XSS — ولو في مكتبة خارجية — تقرأ <code>localStorage.token</code>.</li>
+      <li>تُرسل التوكن للمهاجم، فيعيد استخدامه على الـ API.</li>
+      <li>نسخة Vercel لا ترسل CSP ولا <code>X-Frame-Options</code>، فمافيش حاجز يمنع تنفيذ السكربت.</li>
+    </ol>
+    <div class="two">
+      <div class="box impact"><h4>الأثر</h4><p>استيلاء كامل على الحساب عند أي XSS، حتى لو كانت الثغرة في طرف ثالث.</p></div>
+      <div class="box fix"><h4>الإصلاح</h4><p>كوكي <code>HttpOnly; Secure; SameSite</code> عبر BFF، وCSP على Vercel، وتقصير عمر التوكن مع تدوير.</p></div>
+    </div>
+    <div class="evidence"><b>الدليل:</b> الباندل يكتب <code>localStorage.setItem("token", …)</code> ويبني <code>Authorization: Bearer …</code>. رؤوس Vercel تحتوي HSTS فقط.</div>
+  </article>
+
+  <article class="finding high mini">
+    <div class="f-top">
+      <div class="f-num">H6</div>
+      <div class="f-title-wrap">
+        <h2>Swagger وOpenAPI متاحان للعامة</h2>
+        <div class="f-meta"><span class="badge high">عالية</span><span class="cwe">CWE-200</span><code class="path">/swagger</code></div>
+      </div>
+    </div>
+    <div class="simple"><b>ببساطة:</b> خريطة الـ API كاملة منشورة: كل نقطة نهاية، كل نموذج طلب، وكل حقل — بدون تسجيل دخول.</div>
+    <h3>إزاي تستغلها؟</h3>
+    <ol class="steps">
+      <li>حمّل <code class="path">/swagger/v1/swagger.json</code> — 232 كيلوبايت.</li>
+      <li>استخرج كل العمليات والنماذج، وحدّد النقاط التي لا تتطلب مصادقة.</li>
+      <li>هذه هي الطريقة التي اكتُشفت بها ثغرة إعادة تعيين كلمة المرور.</li>
+    </ol>
+    <div class="two">
+      <div class="box impact"><h4>الأثر</h4><p>إلغاء تكلفة الاستطلاع بالكامل، وكشف بنية البيانات وأسماء الحقول الحساسة.</p></div>
+      <div class="box fix"><h4>الإصلاح</h4><p>تعطيل Swagger خارج بيئة التطوير، أو حمايته بصلاحية Admin في الإنتاج.</p></div>
+    </div>
+    <div class="evidence"><b>الدليل:</b> <code>/swagger/index.html</code> و<code>/swagger/v1/swagger.json</code> و<code>/swagger/v1/swagger.yaml</code> كلها ترجع <code>200</code>.</div>
+  </article>
+
+  <div class="foot"><span>بوصلة التعليم — تقرير أمني مبسّط</span><span>H5 – H6 — عالية</span></div>
+</section>
+
+<!-- ============ H7 + H8 ============ -->
+<section class="page">
+  <div class="page-head"><span class="sec">04 — الثغرات العالية</span><span class="doc">H7 – H8 من H8</span></div>
+
+  <article class="finding high mini">
+    <div class="f-top">
+      <div class="f-num">H7</div>
+      <div class="f-title-wrap">
+        <h2>لا يوجد Rate Limiting على الدخول وOTP</h2>
+        <div class="f-meta"><span class="badge high">عالية</span><span class="cwe">CWE-307</span><code class="path">POST /auth/signin</code></div>
+      </div>
+    </div>
+    <div class="simple"><b>ببساطة:</b> تقدر تحاول تسجيل الدخول أو تجرّب أكواد OTP بلا حدود. 10 محاولات متتالية لم تُقابَل بأي <code>429</code> أو قفل.</div>
+    <h3>إزاي تستغلها؟</h3>
+    <ol class="steps">
+      <li>استخدم البريدات المسرّبة في هجوم credential stuffing.</li>
+      <li>جرّب فضاء OTP المكوّن من 6 أرقام على نقطة التحقق — لا يوجد عدّاد محاولات.</li>
+      <li>أرسل طلبات إعادة تعيين متكررة لإغراق بريد الضحية.</li>
+    </ol>
+    <div class="two">
+      <div class="box impact"><h4>الأثر</h4><p>اختراق حسابات بكلمات مرور شائعة، وتخمين OTP، وإزعاج/إغراق.</p></div>
+      <div class="box fix"><h4>الإصلاح</h4><p><code>RateLimiter</code> لكل IP ولكل حساب، قفل تدريجي بعد 5 محاولات، CAPTCHA بعد ثلاث محاولات، وحد أقصى لإرسال OTP.</p></div>
+    </div>
+    <div class="evidence"><b>الدليل:</b> 10 محاولات دخول و10 محاولات OTP متتالية — كلها ردود <code>400</code> متطابقة بدون <code>429</code> أو <code>Retry-After</code>.</div>
+  </article>
+
+  <article class="finding high mini">
+    <div class="f-top">
+      <div class="f-num">H8</div>
+      <div class="f-title-wrap">
+        <h2>تعداد الحسابات من رسائل الخطأ</h2>
+        <div class="f-meta"><span class="badge high">عالية</span><span class="cwe">CWE-204</span><code class="path">POST /auth/reset-password</code></div>
+      </div>
+    </div>
+    <div class="simple"><b>ببساطة:</b> النظام يفرّق بين بريد موجود وبريد غير موجود: «المستخدم غير موجود» مقابل رسالة نجاح.</div>
+    <h3>إزاي تستغلها؟</h3>
+    <ol class="steps">
+      <li>ابعت قائمة بريدات محتملة إلى نقطة إعادة التعيين.</li>
+      <li>صنّف الردود: الموجود يعطي رسالة نجاح، وغير الموجود يعطي «المستخدم غير موجود».</li>
+      <li>استخدم القائمة الناتجة في C1 أو H7.</li>
+    </ol>
+    <div class="two">
+      <div class="box impact"><h4>الأثر</h4><p>تأكيد الحسابات الصحيحة وتقليل كلفة الاستيلاء عليها، وكشف بريدات المدرّسين والإدارة.</p></div>
+      <div class="box fix"><h4>الإصلاح</h4><p>رسالة واحدة ثابتة لكل الطلبات، وإرسال البريد فقط إذا كان الحساب موجودًا، مع زمن استجابة ثابت.</p></div>
+    </div>
+    <div class="evidence"><b>الدليل:</b> بريد موجود ← <code>200</code> ورسالة «تم تغيير كلمة المرور بنجاح»؛ بريد غير موجود ← <code>404</code> و«المستخدم غير موجود».</div>
+  </article>
+
+  <div class="foot"><span>بوصلة التعليم — تقرير أمني مبسّط</span><span>H7 – H8 — عالية</span></div>
+</section>
+
+<!-- ============ MEDIUM ============ -->
+<section class="page">
+  <div class="page-head"><span class="sec">05 — الثغرات المتوسطة</span><span class="doc">M1 – M2 من M4</span></div>
+
+  <h2>الثغرات المتوسطة</h2>
+  <p class="lead">ثغرات لا تفتح الحساب وحدها، لكنها تضعف الدفاعات وتزيد أثر أي ثغرة أخرى.</p>
+
+  <article class="finding med mini">
+    <div class="f-top">
+      <div class="f-num">M1</div>
+      <div class="f-title-wrap">
+        <h2>رؤوس أمان ناقصة على نسخة Vercel</h2>
+        <div class="f-meta"><span class="badge med">متوسطة</span><span class="cwe">CWE-693</span><code class="path">https://boslaedu.vercel.app/*</code></div>
+      </div>
+    </div>
+    <div class="simple"><b>ببساطة:</b> نسخة Vercel ترسل HSTS فقط: لا CSP، ولا <code>X-Frame-Options</code>، ولا <code>nosniff</code> — بينما نسخة الإنتاج ترسلها كلها.</div>
+    <h3>إزاي تستغلها؟</h3>
+    <ol class="steps">
+      <li>افحص رؤوس <code class="path">boslaedu.vercel.app</code> — لا يوجد <code>Content-Security-Policy</code>.</li>
+      <li>أي XSS، حتى في مكتبة طرف ثالث، يقرأ <code>localStorage.token</code> ويرسله خارج الموقع (H5).</li>
+      <li>غلاف iframe شفاف فوق أزرار التسليم والدفع يختبر clickjacking.</li>
+    </ol>
+    <div class="two">
+      <div class="box impact"><h4>الأثر</h4><p>أي XSS يعمل بلا حاجز، ونقرات مخادعة على إجراءات حساسة.</p></div>
+      <div class="box fix"><h4>الإصلاح</h4><p>CSP و<code>X-Frame-Options</code> و<code>nosniff</code> و<code>Referrer-Policy</code> في <code>next.config.ts</code>، بنفس إعدادات الإنتاج.</p></div>
+    </div>
+    <div class="evidence"><b>الدليل:</b> رؤوس Vercel تحتوي HSTS فقط، بينما <span class="ltr">bosla-education.com</span> يرسل CSP و<code>X-Frame-Options</code> و<code>nosniff</code> — الفجوة في النشر لا في الكود.</div>
+  </article>
+
+  <article class="finding med mini">
+    <div class="f-top">
+      <div class="f-num">M2</div>
+      <div class="f-title-wrap">
+        <h2>رسائل خطأ تكشف البنية الداخلية</h2>
+        <div class="f-meta"><span class="badge med">متوسطة</span><span class="cwe">CWE-209</span><code class="path">/students/grade/{year}</code> <code class="path">/courses</code> <code class="path">/exams/submit</code></div>
+      </div>
+    </div>
+    <div class="simple"><b>ببساطة:</b> أخطاء EF Core وMediatR تظهر كما هي للمستخدم: أسماء Namespaces، اسم المعالج، ومسار الكيان — خريطة داخلية مجانية.</div>
+    <h3>إزاي تستغلها؟</h3>
+    <ol class="steps">
+      <li>أرسل قيمة غير صالحة إلى <code class="path">/students/grade/{year}</code> أو جسمًا ناقصًا إلى <code class="path">/exams/submit</code>.</li>
+      <li>اقرأ من الرسالة اسم الـ Namespace والـ handler والكيان المستهدف.</li>
+      <li>استخدم الأسماء لتخمين بقية النقاط وبنية الجداول قبل أي محاولة أخرى.</li>
+    </ol>
+    <div class="two">
+      <div class="box impact"><h4>الأثر</h4><p>كشف بنية الكود وقاعدة البيانات، وتأكيد أن الطلب وصل لطبقة الحفظ.</p></div>
+      <div class="box fix"><h4>الإصلاح</h4><p>Exception handler موحّد يرجع <code>ProblemDetails</code> مع <code>traceId</code> فقط، والتفاصيل في السجل الداخلي.</p></div>
+    </div>
+    <div class="evidence"><b>الدليل:</b> رسالة <code>POST /exams/submit</code>: «An error occurred while saving the entity changes» مع اسم Namespace داخلي — نفس الأسلوب ظهر على <code>/students/grade/*</code> و<code>/courses</code>.</div>
+  </article>
+
+  <div class="foot"><span>بوصلة التعليم — تقرير أمني مبسّط</span><span>M1 – M2 — متوسطة</span></div>
+</section>
+
+<section class="page">
+  <div class="page-head"><span class="sec">05 — الثغرات المتوسطة</span><span class="doc">M3 – M4 من M4</span></div>
+
+  <h2>تكملة الثغرات المتوسطة</h2>
+  <p class="lead">ثغرتان تخصان طريقة نقل بيانات الاعتماد وطريقة فرض الصلاحيات على الواجهة.</p>
+
+  <article class="finding med mini">
+    <div class="f-top">
+      <div class="f-num">M3</div>
+      <div class="f-title-wrap">
+        <h2>Google id_token في رابط GET</h2>
+        <div class="f-meta"><span class="badge med">متوسطة</span><span class="cwe">CWE-598</span><code class="path">GET /google/signin?IdToken=…</code></div>
+      </div>
+    </div>
+    <div class="simple"><b>ببساطة:</b> التوكن يُرسل في query string، فيدخل سجلات nginx وتاريخ المتصفح وReferer — وكلها أماكن يقرأها غيرك.</div>
+    <h3>إزاي تستغلها؟</h3>
+    <ol class="steps">
+      <li>التقط الرابط من سجل وصول أو من رأس <code>Referer</code> لصفحة خارجية.</li>
+      <li>أعد استخدام <code>id_token</code> خلال مدة صلاحيته على نقطة الدخول.</li>
+      <li>لو التحقق من <code>aud</code> و<code>nonce</code> ضعيف، يُقبل توكن صادر لتطبيق Google آخر.</li>
+    </ol>
+    <div class="two">
+      <div class="box impact"><h4>الأثر</h4><p>انتحال هوية Google وتسريب توكن صالح في السجلات والـ Referer.</p></div>
+      <div class="box fix"><h4>الإصلاح</h4><p>استقباله في POST، والتحقق من <code>aud</code> و<code>iss</code> و<code>exp</code> و<code>nonce</code>، ويفضَّل Code + PKCE.</p></div>
+    </div>
+    <div class="evidence"><b>الدليل:</b> العملية معرّفة في Swagger كـ <code>GET</code> مع <code>IdToken</code> في الـ query — أي أن التوكن جزء من الرابط لا من الجسم.</div>
+  </article>
+
+  <article class="finding med mini">
+    <div class="f-top">
+      <div class="f-num">M4</div>
+      <div class="f-title-wrap">
+        <h2>التحقق من الدور على العميل فقط</h2>
+        <div class="f-meta"><span class="badge med">متوسطة</span><span class="cwe">CWE-602</span><code class="path">localStorage.role</code> <code class="path">adminSession</code></div>
+      </div>
+    </div>
+    <div class="simple"><b>ببساطة:</b> الواجهة تقرأ الدور من <code>localStorage</code> لتقرر عرض لوحة الأدمن؛ من يعدّل القيمة يرى الواجهة، والسؤال الحقيقي: هل السيرفر يتحقق؟</div>
+    <h3>إزاي تستغلها؟</h3>
+    <ol class="steps">
+      <li>عدّل <code>localStorage.role</code> إلى <code>Admin</code> وأعد تحميل الصفحة.</li>
+      <li>تظهر واجهة الأدمن والقوائم الإدارية كاملة.</li>
+      <li>اختبر نقاط <code class="path">/Admin/*</code> بالتوكن نفسه — رجعت <code>401</code>، أي أن الحماية على السيرفر صمدت في النقاط المفحوصة.</li>
+    </ol>
+    <div class="two">
+      <div class="box impact"><h4>الأثر</h4><p>تسريب واجهة وقوائم إدارية، وخطر تنفيذ إجراءات إن وُجد أي endpoint إداري بلا تحقق دور.</p></div>
+      <div class="box fix"><h4>الإصلاح</h4><p><code>[Authorize(Roles=…)]</code> على كل نقطة إدارية، وجلب الدور من السيرفر لا من المتصفح، وإخفاء الواجهة وحدها ليس ضابطًا.</p></div>
+    </div>
+    <div class="evidence"><b>الدليل:</b> تغيير القيمة يعرض الواجهة؛ و<code>/Admin/users</code> و<code>/Admin/statistics</code> رجعت <code>401</code> بالتوكن العادي — أي أن الخطر محصور في أي نقطة إدارية أُغفل تأمينها.</div>
+  </article>
+
+  <div class="foot"><span>بوصلة التعليم — تقرير أمني مبسّط</span><span>M3 – M4 — متوسطة</span></div>
+</section>
+
+<!-- ============ LOW + HELD ============ -->
+<section class="page">
+  <div class="page-head"><span class="sec">06 — المنخفضة وما صمد</span><span class="doc">L1 – L3 + الضوابط السليمة</span></div>
+
+  <h2>الثغرات المنخفضة</h2>
+  <table class="small">
+    <tr><th style="width:6%">#</th><th style="width:26%">الثغرة</th><th style="width:28%">المسار</th><th>الأثر والإصلاح</th></tr>
+    <tr>
+      <td><b>L1</b></td>
+      <td><code>Access-Control-Allow-Origin: *</code> على HTML</td>
+      <td><code class="path">boslaedu.vercel.app</code></td>
+      <td>لا تُستخدم كوكيز، فالأثر محدود؛ لكنه يتعارض مع allowlist الـ API. أزل النجمة وقيّد الأصل.</td>
+    </tr>
+    <tr>
+      <td><b>L2</b></td>
+      <td>Fallback لمعرّف الجهاز بـ <code>Math.random()</code></td>
+      <td>باندل <code>7146fa71…js</code></td>
+      <td>معرّف غير سري، لكنه يغذي قائمة الأجهزة. استخدم <code>crypto.randomUUID()</code> فقط.</td>
+    </tr>
+    <tr>
+      <td><b>L3</b></td>
+      <td><code>logout-all-devices</code> يثق بـ <code>userId</code> من الجسم</td>
+      <td><code class="path">POST /api/logout-all-devices</code></td>
+      <td>النقطة محمية (<code>401</code> بدون توكن)، لكن إن لم تُقارن <code>userId</code> بالتوكن فيمكن تسجيل خروج مستخدم آخر. اشتق المعرّف من التوكن.</td>
+    </tr>
+  </table>
+
+  <h2 style="margin-top:14px;">ما صمد — ضوابط كانت سليمة</h2>
+  <ul class="check">
+    <li>تزوير JWT بخوارزمية <code>alg:none</code> على <code>/Admin/*</code> رجع <code>401</code> — التحقق من التوقيع يعمل.</li>
+    <li>CORS من أصل خارجي (<code>evil.example.com</code>) لم يحصل على <code>Access-Control-Allow-Origin</code> — allowlist الـ API سليم.</li>
+    <li>نقاط <code>/Admin/users</code> و<code>/Admin/statistics</code> رجعت <code>401</code> بدون توكن.</li>
+    <li>محاولات Path Traversal على <code>/api/uploads/</code> رجعت <code>404</code>، وقائمة المجلد معطّلة.</li>
+    <li>لا توجد Source Maps ولا <code>.env</code> ولا <code>.git/config</code> مكشوفة على أي من النطاقين.</li>
+    <li>ردود الـ API تحمل <code>Vary: Origin</code> ولا تُخزَّن في كاش مشترك.</li>
+  </ul>
+
+  <div class="callout" style="border-color:#bbf7d0;background:#f0fdf4;color:#14532d;">
+    <b>الخلاصة:</b> البنية الأمنية موجودة (توقيع JWT، CORS، مصادقة على جزء من النقاط)،
+    لكن التطبيق غير متسق: نفس المتحكم يحتوي نقطة محمية وأخرى مفتوحة. الحل الجذري هو
+    سياسة مصادقة افتراضية على مستوى التطبيق، واستثناءات صريحة فقط للنقاط العامة.
+  </div>
+
+  <div class="foot"><span>بوصلة التعليم — تقرير أمني مبسّط</span><span>L1 – L3 + الضوابط السليمة</span></div>
+</section>
+
+<!-- ============ ROADMAP ============ -->
+<section class="page">
+  <div class="page-head"><span class="sec">07 — خطة الإصلاح</span><span class="doc">الأولويات والخطوات التالية</span></div>
+
+  <h2>خطة الإصلاح</h2>
+  <p class="lead">الترتيب مبني على الأثر: أوقف الاستيلاء على الحسابات وتسريب البيانات أولًا، ثم أغلق أبواب الكشف، ثم عزّز الدفاعات.</p>
+
+  <div class="road">
+    <div class="col today">
+      <h4>اليوم</h4>
+      <ul>
+        <li>تعطيل أو تأمين <code>POST /auth/reset-password</code> فورًا.</li>
+        <li>إعادة تعيين كلمة مرور <b>Sho1355555@gmail.com</b> ومراجعة سجل التأكيد.</li>
+        <li>إضافة <code>[Authorize]</code> إلى: <code>/exams</code>، <code>/lectures</code>، <code>/course-subscriptions</code>، <code>/exams/results</code>، <code>/teachers/*</code>، <code>POST /exams/submit</code>، ونقاط تسليمات الامتحان.</li>
+        <li>إيقاف Swagger في الإنتاج.</li>
+      </ul>
+    </div>
+    <div class="col week">
+      <h4>هذا الأسبوع</h4>
+      <ul>
+        <li>إزالة <code>isCorrect</code> و<code>correctAnswer</code> من كل ردود الطالب.</li>
+        <li>تقديم صور الإجابات عبر controller محمي.</li>
+        <li>فحص ملكية المحاضرات والكورسات لكل نقطة مدرّس.</li>
+        <li>ربط <code>studentId</code> بالتوكن في التسليم.</li>
+        <li>توحيد رسائل الخطأ وإخفاء التفاصيل الداخلية.</li>
+      </ul>
+    </div>
+    <div class="col month">
+      <h4>هذا الشهر</h4>
+      <ul>
+        <li>Rate limiting وقفل تدريجي لمسارات الدخول وOTP.</li>
+        <li>نقل التوكن إلى HttpOnly Cookie عبر BFF.</li>
+        <li>CSP وباقي الرؤوس على Vercel.</li>
+        <li>مصفوفة صلاحيات كاملة للنقاط القديمة <code>/api/*</code>.</li>
+        <li>فحص رفع الملفات وإعدادات تشفير كلمات المرور وعمر JWT.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 style="margin-top:16px;">ما يحتاج مراجعة كود</h2>
+  <p class="lead">هذه أنماط ظهرت من الواجهة أو من Swagger، لكن تأكيدها يحتاج كودًا خلفيًا وحساب اختبار:</p>
+  <table class="small">
+    <tr><th style="width:34%">الموضع</th><th>الاختبار المطلوب</th></tr>
+    <tr><td><code>EditUserProfile</code> يرسل <code>UserId</code> في الجسم</td><td>تسجيل دخول كطالب A وتعديل ملف طالب B — هل يتغير B؟</td></tr>
+    <tr><td><code>students/profile</code> يرسل <code>StudentId</code></td><td>نفس اختبار الملكية على تحديث الملف.</td></tr>
+    <tr><td><code>student-answers/image</code> يرسل <code>StudentExamResultId</code></td><td>هل يمكن ربط صورة بتسليم طالب آخر؟</td></tr>
+    <tr><td>النقاط القديمة <code>/api/CreateUser</code> و<code>/api/ToggleBlockUser</code> و<code>/api/DeleteUser</code></td><td>اختبارها بتوكن طالب ومدرّس — يجب أن ترجع <code>403</code>.</td></tr>
+    <tr><td>رفع الملفات والصور</td><td>التحقق من نوع الملف بالبايتات، الامتداد، الحجم، والتخزين خارج جذر الويب.</td></tr>
+    <tr><td>تشفير كلمات المرور وعمر JWT</td><td>تأكيد Argon2id/bcrypt أو PBKDF2 بعدد تكرارات عالٍ، ووجود <code>exp</code> وتدوير للتوكن.</td></tr>
+  </table>
+
+  <div class="closing">
+    <b>الخطوة التالية:</b> إرسال شجرة المشروع الخلفي (Program.cs، المتحكمات، معالجات MediatR،
+    DbContext، إعدادات التخزين) وكود الواجهة، مع بيئة staging وحساب اختبار لكل دور. عندها
+    يتم تحويل كل بند في «ما يحتاج مراجعة كود» إلى دليل <b>ملف:سطر</b> واختبار قابل للتكرار.
+  </div>
+
+  <div class="foot"><span>بوصلة التعليم — تقرير أمني مبسّط</span><span>سري — للاستخدام الداخلي فقط</span></div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,277 @@
+/* ---- gate: screen-only chrome shown before the report is decrypted ---- */
+html.locked, html.locked body {
+  height: 100%;
+  overflow: hidden !important;
+  background: #070c12 !important;
+}
+html.locked body { margin: 0; }
+
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 20px 68px;
+  background: #070c12;
+  overflow-x: hidden;
+  overflow-y: auto;
+  font-family: "Dubai", "Segoe UI", Tahoma, Arial, sans-serif;
+  color: #e8eef4;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  scrollbar-width: thin;
+  scrollbar-color: #22303c transparent;
+}
+@supports (align-items: safe center) {
+  .gate { align-items: safe center; }
+}
+.gate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(760px 520px at 82% -6%, rgba(13, 148, 136, .19), transparent 62%),
+    radial-gradient(720px 480px at 6% 110%, rgba(11, 59, 96, .62), transparent 64%);
+  pointer-events: none;
+}
+.gate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .55;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+  background-size: 88px 88px;
+  -webkit-mask-image: radial-gradient(circle at 50% 42%, #000 0%, transparent 72%);
+  mask-image: radial-gradient(circle at 50% 42%, #000 0%, transparent 72%);
+  pointer-events: none;
+}
+
+.gate-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 396px;
+  padding: 30px 30px 18px;
+  border: 1px solid rgba(255, 255, 255, .075);
+  border-radius: 4px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .014));
+  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, .95);
+  animation: gate-in .52s cubic-bezier(.2, .7, .3, 1) both;
+}
+.gate-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 54px;
+  height: 2px;
+  background: #14b8a6;
+}
+@keyframes gate-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes gate-shake {
+  0%, 100% { transform: translateX(0); }
+  18% { transform: translateX(-5px); }
+  38% { transform: translateX(4px); }
+  58% { transform: translateX(-3px); }
+  78% { transform: translateX(2px); }
+}
+.gate-card.shake { animation: gate-shake .3s ease; }
+
+.gate-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 28px;
+}
+.gate-brand svg {
+  width: 17px;
+  height: 17px;
+  color: #2dd4bf;
+  flex: none;
+}
+.gate-brand b {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #c3d2df;
+}
+
+.gate-over {
+  margin: 0 0 9px;
+  font-size: 8.8px;
+  font-weight: 700;
+  letter-spacing: .23em;
+  color: #40586b;
+  direction: ltr;
+  text-align: right;
+  unicode-bidi: isolate;
+}
+
+.gate-card h1 {
+  margin: 0 0 9px;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: #fff;
+}
+.gate-sub {
+  margin: 0 0 26px;
+  font-size: 12.6px;
+  line-height: 1.95;
+  color: #8698a8;
+}
+
+.gate-form label {
+  display: block;
+  margin-bottom: 9px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #6d8396;
+}
+.gate-field {
+  position: relative;
+  border-bottom: 1px solid rgba(255, 255, 255, .14);
+  transition: border-color .18s ease;
+}
+.gate-field:focus-within { border-bottom-color: #14b8a6; }
+
+.gate-field input {
+  width: 100%;
+  margin: 0;
+  padding: 7px 0 10px 44px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: right;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.gate-field input::placeholder { color: #3d5265; letter-spacing: .08em; }
+.gate-field input:-webkit-autofill {
+  -webkit-text-fill-color: #fff;
+  -webkit-box-shadow: 0 0 0 1000px #0a1119 inset;
+}
+
+.gate-eye {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  padding: 2px 0 2px 2px;
+  border: 0;
+  background: none;
+  color: #566d80;
+  font-family: inherit;
+  font-size: 10.5px;
+  cursor: pointer;
+  transition: color .16s ease;
+}
+.gate-eye:hover { color: #a2b6c6; }
+
+.gate-msg {
+  min-height: 17px;
+  margin: 7px 0 11px;
+  font-size: 10.8px;
+  line-height: 1.6;
+  color: transparent;
+}
+.gate-msg.err { color: #e39b9b; }
+.gate-msg.warn { color: #dcb877; }
+
+.gate-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 41px;
+  border: 0;
+  border-radius: 3px;
+  background: #0f766e;
+  color: #effffb;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .18s ease, color .18s ease;
+}
+.gate-btn:hover { background: #0d8b81; }
+.gate-btn:active { transform: translateY(1px); }
+.gate-btn[disabled] {
+  background: #122b29;
+  color: #5b7a76;
+  cursor: default;
+  transform: none;
+}
+.gate-spin {
+  display: none;
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid rgba(255, 255, 255, .3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: gate-spin .72s linear infinite;
+}
+.gate-btn.busy .gate-spin { display: block; }
+@keyframes gate-spin { to { transform: rotate(360deg); } }
+
+.gate-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, .065);
+  font-size: 9.8px;
+  color: #4a6072;
+  font-variant-numeric: tabular-nums;
+}
+.gate-foot .ltr { direction: ltr; unicode-bidi: isolate; }
+
+.gate-noscript {
+  margin: 12px 0 0;
+  font-size: 11px;
+  color: #dcb877;
+}
+
+.gate-mark {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 24px;
+  z-index: 2;
+  text-align: center;
+  font-size: 9px;
+  letter-spacing: .2em;
+  color: #2e4152;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.gate.out {
+  opacity: 0;
+  transform: scale(1.006);
+  transition: opacity .42s ease, transform .42s ease;
+  pointer-events: none;
+}
+
+@media (max-width: 430px) {
+  .gate { padding: 16px 14px 56px; }
+  .gate-card { padding: 24px 20px 15px; }
+  .gate-card h1 { font-size: 21px; }
+}
+
+@media print {
+  .gate { display: none !important; }
+  .gate-mark { display: none !important; }
+}
+
